@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seul Boutique® Official Site | Live your fairytales</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FAF7F2;
+  --blush:#F5E6E0;
+  --rose:#C97B7B;
+  --deep-rose:#9B4A5A;
+  --lilac:#E8DFF0;
+  --gold:#B8945A;
+  --charcoal:#2C2420;
+  --mid:#6B5B55;
+  --light-mid:#A89890;
+  --white:#FFFFFF;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--charcoal);overflow-x:hidden}
+
+/* ── ANNOUNCEMENT ── */
+.announce{background:var(--charcoal);color:var(--cream);text-align:center;padding:9px 16px;font-size:11.5px;letter-spacing:1.6px;font-weight:300}
+.announce span{color:var(--rose)}
+.announce a{color:var(--rose);text-decoration:underline;text-underline-offset:2px}
+
+/* ── NAV ── */
+nav{background:var(--white);border-bottom:1px solid #E8E0D8;position:sticky;top:0;z-index:200}
+.nav-top{display:flex;align-items:center;justify-content:space-between;padding:14px 48px;max-width:1440px;margin:0 auto}
+.logo{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:400;letter-spacing:3px;color:var(--charcoal);text-decoration:none;font-style:italic;user-select:none}
+.logo-rose{color:var(--deep-rose)}
+.logo-gold{color:var(--gold)}
+.nav-utils{display:flex;align-items:center;gap:6px}
+.nav-utils a{color:var(--mid);text-decoration:none;font-size:11px;letter-spacing:1.2px;padding:6px 8px;transition:color .18s}
+.nav-utils a:hover{color:var(--deep-rose)}
+.nav-util-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;color:var(--charcoal)}
+.nav-util-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4}
+.cart-badge{position:absolute;top:2px;right:2px;background:var(--deep-rose);color:#fff;border-radius:50%;width:14px;height:14px;font-size:8px;display:flex;align-items:center;justify-content:center;font-weight:500}
+/* mega-nav */
+.nav-menu{background:var(--cream);border-top:1px solid #E8E0D8}
+.nav-menu ul{display:flex;list-style:none;justify-content:center;gap:0;padding:0 48px;max-width:1440px;margin:0 auto}
+.nav-menu li{position:relative}
+.nav-menu a{display:block;padding:11px 18px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--charcoal);text-decoration:none;font-weight:400;border-bottom:2px solid transparent;transition:all .18s}
+.nav-menu a:hover,.nav-menu a.active{color:var(--deep-rose);border-bottom-color:var(--deep-rose)}
+.nav-menu .new-link a{color:var(--deep-rose)}
+.nav-menu .sale-link a{color:var(--deep-rose);font-weight:500}
+/* dropdowns */
+.dropdown{display:none;position:absolute;top:100%;left:0;background:var(--white);border:1px solid #E8E0D8;border-top:2px solid var(--deep-rose);min-width:200px;z-index:300;padding:16px 0;box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.nav-menu li:hover .dropdown{display:block}
+.dropdown a{padding:8px 20px;font-size:12px;letter-spacing:1px;border-bottom:none;color:var(--mid)}
+.dropdown a:hover{color:var(--deep-rose);padding-left:24px}
+.dropdown .dd-title{padding:8px 20px 4px;font-size:9px;letter-spacing:2px;color:var(--light-mid);text-transform:uppercase;font-weight:500;border-top:1px solid #E8E0D8;margin-top:4px}
+.dropdown .dd-title:first-child{border-top:none;margin-top:0}
+
+/* ── HERO ── */
+.hero{position:relative;overflow:hidden;height:620px;background:var(--charcoal);cursor:pointer}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;display:flex;align-items:center}
+.hero-slide.active{opacity:1}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 8s ease}
+.hero-slide.active .hero-bg{transform:scale(1.04)}
+.hero-bg-1{background:linear-gradient(140deg,#1E0A14 0%,#3A1520 30%,#5E2535 55%,#9A4A5A 75%,#C88070 90%,#E8B090 100%)}
+.hero-bg-2{background:linear-gradient(140deg,#0E1225 0%,#1A2040 30%,#2A3560 55%,#4A608A 75%,#7090B8 90%,#A0C0D8 100%)}
+.hero-bg-3{background:linear-gradient(140deg,#180E20 0%,#2A1838 30%,#3E2555 55%,#6A4580 75%,#9A78A8 90%,#C8B0D0 100%)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,5,8,.7) 0%,rgba(10,5,8,.35) 50%,transparent 80%)}
+.hero-content{position:relative;z-index:2;padding:0 88px;max-width:620px}
+.hero-eyebrow{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:14px}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:68px;line-height:1.02;color:#fff;font-weight:300;margin-bottom:18px;letter-spacing:-1px}
+.hero-title em{font-style:italic;color:#F0B898;display:block}
+.hero-body{font-size:14px;line-height:1.85;color:rgba(255,255,255,.72);margin-bottom:32px;font-weight:300;letter-spacing:.4px;max-width:380px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-outline{display:inline-block;background:transparent;border:1px solid rgba(255,255,255,.75);color:#fff;padding:13px 34px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;transition:all .25s;font-family:'Jost',sans-serif;cursor:pointer}
+.btn-outline:hover{background:rgba(255,255,255,.12)}
+.btn-filled{display:inline-block;background:var(--deep-rose);border:1px solid var(--deep-rose);color:#fff;padding:13px 34px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;transition:all .25s;font-family:'Jost',sans-serif;cursor:pointer}
+.btn-filled:hover{background:#7C3040;border-color:#7C3040}
+/* badge circle */
+.hero-badge{position:absolute;right:80px;top:50%;transform:translateY(-50%);z-index:2}
+.badge-ring{width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
+.badge-inner{width:134px;height:134px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.badge-num{font-family:'Cormorant Garamond',serif;color:#F0B898;font-size:44px;font-weight:300;line-height:1}
+.badge-label{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.75);text-transform:uppercase}
+.badge-sub{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(255,255,255,.55);font-size:12px}
+/* dots */
+.hero-dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10}
+.dot{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.35);border:none;cursor:pointer;transition:all .25s;padding:0}
+.dot.active{background:#fff;width:22px}
+
+/* ── PROMO STRIP ── */
+.promo-strip{background:linear-gradient(90deg,#F8F0E8,#F0E4DC,#EDE0EC,#F0E4DC,#F8F0E8);padding:22px 48px;border-bottom:1px solid #E8D8D0}
+.promo-strip-inner{max-width:1100px;margin:0 auto;text-align:center}
+.promo-tag{display:inline-block;background:var(--deep-rose);color:#fff;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;margin-bottom:10px}
+.promo-date{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.promo-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--charcoal);font-weight:400;margin-bottom:4px}
+.promo-note{font-size:11px;color:var(--mid);margin-bottom:18px;letter-spacing:.4px}
+.promo-tiers{display:flex;justify-content:center;border:1px solid rgba(180,140,120,.25);max-width:860px;margin:0 auto}
+.promo-tier{flex:1;padding:14px 16px;border-right:1px solid rgba(180,140,120,.25);text-align:left}
+.promo-tier:last-child{border-right:none}
+.tier-qty{font-size:11px;font-weight:500;color:var(--deep-rose);letter-spacing:.6px;margin-bottom:3px}
+.tier-reward{font-size:12px;color:var(--charcoal);line-height:1.45;margin-bottom:5px}
+.tier-pct{font-size:10px;color:var(--gold);font-weight:500;letter-spacing:.5px}
+.tier-link{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid);cursor:pointer;transition:color .18s;text-decoration:none;display:block;margin-top:5px}
+.tier-link:hover{color:var(--deep-rose)}
+
+/* ── SECTION SHARED ── */
+.sec{padding:64px 48px;max-width:1440px;margin:0 auto}
+.sec-header{text-align:center;margin-bottom:44px}
+.eyebrow{font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--light-mid);margin-bottom:10px}
+.deco-rule{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:14px}
+.deco-rule::before,.deco-rule::after{content:'';flex:1;height:.5px;background:linear-gradient(to right,transparent,var(--light-mid))}
+.deco-rule::after{background:linear-gradient(to left,transparent,var(--light-mid))}
+.deco-rule span{font-size:14px;color:var(--gold)}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:400;color:var(--charcoal);line-height:1.15}
+.sec-title em{font-style:italic;color:var(--deep-rose)}
+.sec-sub{font-size:13px;color:var(--mid);margin-top:8px;letter-spacing:.4px}
+.view-all-link{display:inline-block;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--mid);text-decoration:none;border-bottom:1px solid var(--light-mid);padding-bottom:3px;margin-top:8px;transition:all .2s}
+.view-all-link:hover{color:var(--deep-rose);border-color:var(--deep-rose)}
+.sec-cta-wrap{text-align:center;margin-top:40px}
+
+/* ── PRODUCT GRID ── */
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.prod-grid.three{grid-template-columns:repeat(3,1fr)}
+.prod-card{cursor:pointer}
+.prod-img-wrap{position:relative;overflow:hidden;aspect-ratio:1/1;margin-bottom:16px;background:var(--blush)}
+.prod-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.prod-card:hover .prod-img-wrap img{transform:scale(1.05)}
+/* placeholder images */
+.prod-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;letter-spacing:.5px;transition:transform .55s ease}
+.prod-card:hover .prod-placeholder{transform:scale(1.05)}
+.ph-1{background:linear-gradient(135deg,#EDD0D8,#D8C0D4,#E8D0E0);color:#9B6070}
+.ph-2{background:linear-gradient(135deg,#D0D8F0,#C0C8E4,#D4D8EC);color:#5060A0}
+.ph-3{background:linear-gradient(135deg,#F0E4C8,#E4D4A8,#EEE0C0);color:#907040}
+.ph-4{background:linear-gradient(135deg,#DDD0F0,#CCC0E4,#DDD8F0);color:#7060A8}
+.ph-5{background:linear-gradient(135deg,#F0C8D4,#E4B0C0,#F0C8D8);color:#A0506A}
+.ph-6{background:linear-gradient(135deg,#C8F0E0,#B0E4D0,#C8EEE4);color:#3A8068}
+.ph-7{background:linear-gradient(135deg,#F8E4C8,#EED4A8,#F4E8C8);color:#906830}
+.ph-8{background:linear-gradient(135deg,#E4C8F4,#D4B4EC,#E4C8F0);color:#8050A8}
+.ph-9{background:linear-gradient(135deg,#F0D8C0,#E4C4A0,#EED8C4);color:#906040}
+.ph-10{background:linear-gradient(135deg,#C8DCF0,#B0CCE8,#C8D8EE);color:#385880}
+.ph-11{background:linear-gradient(135deg,#F4CCD4,#EAB4C0,#F0C8D0);color:#903048}
+.ph-12{background:linear-gradient(135deg,#D4ECC8,#BEE4B0,#D0EECC);color:#3A6830}
+/* badge */
+.prod-badge{position:absolute;top:12px;left:12px;font-size:8.5px;letter-spacing:1.8px;text-transform:uppercase;padding:4px 9px;font-family:'Jost',sans-serif;z-index:1}
+.badge-new{background:var(--charcoal);color:#fff}
+.badge-sale{background:var(--gold);color:#fff}
+.badge-value{background:var(--deep-rose);color:#fff}
+.badge-pct{background:#fff;color:var(--deep-rose);border:1px solid var(--deep-rose)}
+/* quick add */
+.prod-quick{position:absolute;bottom:0;left:0;right:0;background:rgba(28,16,20,.86);color:#fff;text-align:center;padding:11px;font-size:9.5px;letter-spacing:2.2px;text-transform:uppercase;transform:translateY(100%);transition:transform .28s ease;cursor:pointer;font-family:'Jost',sans-serif;border:none;width:100%}
+.prod-card:hover .prod-quick{transform:translateY(0)}
+/* info */
+.prod-name{font-size:13px;color:var(--charcoal);line-height:1.55;margin-bottom:7px;letter-spacing:.2px}
+.prod-prices{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price-now{font-size:14px;color:var(--charcoal);font-weight:500}
+.price-was{font-size:12px;color:var(--light-mid);text-decoration:line-through}
+.price-save{font-size:11px;color:var(--deep-rose);font-weight:500}
+.prod-swatches{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.swatch{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.12);cursor:pointer;transition:transform .15s}
+.swatch:hover{transform:scale(1.2)}
+.swatch-more{font-size:10px;color:var(--light-mid);align-self:center}
+
+/* ── GIFT / SPLIT ── */
+.split-sec{padding:0}
+.split-inner{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.split-visual{position:relative;overflow:hidden}
+.split-visual-bg{width:100%;height:100%;background-size:cover;background-position:center;transition:transform .6s ease;min-height:560px}
+.split-visual:hover .split-visual-bg{transform:scale(1.03)}
+.split-visual-bg.vis-1{background:linear-gradient(135deg,#2A1520,#5E2A38,#9A5A6A,#D4A0A8)}
+.split-visual-bg.vis-2{background:linear-gradient(135deg,#1A2840,#2E4060,#5070A0,#8AAAC8)}
+.split-content{background:var(--blush);display:flex;align-items:center;padding:64px 60px}
+.split-content.right{background:var(--lilac)}
+.split-content-inner{max-width:480px}
+.split-content .eyebrow{text-align:left}
+.split-content .sec-title{text-align:left;font-size:44px;margin-bottom:16px}
+.split-content p{font-size:14px;color:var(--mid);line-height:1.9;margin-bottom:20px;font-weight:300}
+.split-tag{display:inline-block;background:var(--deep-rose);color:#fff;font-size:9px;letter-spacing:1.8px;text-transform:uppercase;padding:4px 10px;margin-bottom:14px}
+/* tiers list */
+.tiers-list{list-style:none;margin:0 0 28px}
+.tiers-list li{display:flex;align-items:flex-start;gap:14px;padding:13px 0;border-bottom:.5px solid rgba(44,36,32,.1)}
+.tiers-list li:last-child{border-bottom:none}
+.tier-ico{width:34px;height:34px;background:rgba(155,74,90,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.tier-text strong{font-size:13px;color:var(--charcoal);display:block;font-weight:500;margin-bottom:1px}
+.tier-text span{font-size:12px;color:var(--mid)}
+
+/* ── COLLECTION TILES ── */
+.coll-grid{display:grid;gap:2px}
+.coll-grid-2{grid-template-columns:1fr 1fr}
+.coll-grid-4{grid-template-columns:repeat(4,1fr)}
+.coll-tile{position:relative;overflow:hidden;cursor:pointer}
+.coll-tile-bg{width:100%;aspect-ratio:3/4;background-size:cover;background-position:center;transition:transform .55s ease;display:flex;align-items:flex-end}
+.coll-grid-4 .coll-tile-bg{aspect-ratio:2/3}
+.coll-tile:hover .coll-tile-bg{transform:scale(1.04)}
+.coll-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,8,12,.68) 0%,rgba(15,8,12,.1) 55%,transparent 100%)}
+.coll-info{position:absolute;bottom:0;left:0;right:0;padding:24px 20px}
+.coll-name{font-family:'Cormorant Garamond',serif;color:#fff;font-size:22px;font-weight:400;margin-bottom:7px;letter-spacing:.5px}
+.coll-shop{font-size:9.5px;letter-spacing:2.2px;text-transform:uppercase;color:rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px;display:inline-block}
+/* collection bg colours */
+.cb-sweetie{background:linear-gradient(150deg,#2A1820,#5A3040,#9A6070,#D4A8B0)}
+.cb-shell{background:linear-gradient(150deg,#0E1828,#1E3050,#3A5880,#7898B8)}
+.cb-straw{background:linear-gradient(150deg,#3A1020,#7A2030,#B04858,#D88898)}
+.cb-butter{background:linear-gradient(150deg,#2A2010,#5A4820,#908040,#C8B870)}
+.cb-mid{background:linear-gradient(150deg,#1A1228,#3A2850,#6A5080,#A890B8)}
+.cb-fair{background:linear-gradient(150deg,#282010,#503A18,#886030,#C09858)}
+.cb-rococo{background:linear-gradient(150deg,#3A0A14,#700E22,#A82838,#D06878)}
+.cb-angel{background:linear-gradient(150deg,#0A1838,#142A60,#2A4888,#6888B8)}
+
+/* ── BESTSELLERS ── */
+.bs-wrap{background:var(--white);padding:64px 0}
+.bs-inner{max-width:1440px;margin:0 auto;padding:0 48px}
+.bs-tabs{display:flex;justify-content:center;border-bottom:.5px solid #E0D4CC;margin-bottom:40px;gap:4px}
+.bs-tab{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;padding:10px 22px;cursor:pointer;color:var(--light-mid);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Jost',sans-serif}
+.bs-tab.active{color:var(--deep-rose);border-bottom-color:var(--deep-rose)}
+.bs-panel{display:none}
+.bs-panel.active{display:block}
+
+/* ── REWARDS ── */
+.rewards{background:linear-gradient(155deg,#160A12 0%,#280E1C 35%,#360F22 60%,#1E0A14 100%);padding:80px 48px;text-align:center;position:relative;overflow:hidden}
+.rewards::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(155,74,90,.15) 0%,transparent 70%);pointer-events:none}
+.rewards-inner{max-width:680px;margin:0 auto;position:relative;z-index:1}
+.rewards-eyebrow{font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--rose);margin-bottom:14px}
+.rewards-title{font-family:'Cormorant Garamond',serif;font-size:50px;color:#fff;font-weight:300;margin-bottom:14px;line-height:1.1}
+.rewards-title em{color:#F0B898;font-style:italic}
+.rewards-sub{font-size:13px;color:rgba(255,255,255,.55);letter-spacing:.5px;margin-bottom:32px;line-height:1.7}
+.rewards-stats{display:flex;justify-content:center;gap:0;margin:36px auto 0;border:.5px solid rgba(255,255,255,.12);max-width:520px}
+.rs-item{flex:1;padding:22px 16px;text-align:center;border-right:.5px solid rgba(255,255,255,.12)}
+.rs-item:last-child{border-right:none}
+.rs-num{font-family:'Cormorant Garamond',serif;font-size:36px;color:#F0B898;line-height:1;margin-bottom:5px}
+.rs-label{font-size:10px;letter-spacing:1.5px;color:rgba(255,255,255,.4);text-transform:uppercase}
+
+/* ── PRESS ── */
+.press{padding:44px 48px;background:var(--cream);border-top:.5px solid #E0D4CC;border-bottom:.5px solid #E0D4CC}
+.press-inner{max-width:1100px;margin:0 auto;text-align:center}
+.press-logos{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.press-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--light-mid);letter-spacing:2.5px;font-style:italic;cursor:pointer;transition:color .2s;text-decoration:none}
+.press-logo:hover{color:var(--deep-rose)}
+.press-sep{color:var(--gold);font-size:10px;opacity:.5}
+
+/* ── EVENTS ── */
+.events{padding:0}
+.events-inner{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
+.events-img{position:relative;overflow:hidden}
+.events-img-bg{width:100%;height:100%;min-height:420px;background:linear-gradient(135deg,#1A1020,#3A2040,#6A4060,#9A6880)}
+.events-text{background:var(--charcoal);padding:64px 60px;display:flex;flex-direction:column;justify-content:center}
+.events-eyebrow{font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-bottom:14px}
+.events-title{font-family:'Cormorant Garamond',serif;font-size:38px;color:#fff;font-weight:300;margin-bottom:18px;line-height:1.2}
+.events-title em{color:#F0B898;font-style:italic}
+.events-body{font-size:13px;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:28px;max-width:380px}
+.btn-ghost{display:inline-block;border:.5px solid rgba(255,255,255,.4);color:rgba(255,255,255,.8);padding:12px 32px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;transition:all .25s;font-family:'Jost',sans-serif;cursor:pointer}
+.btn-ghost:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.06)}
+
+/* ── NEWSLETTER ── */
+.newsletter{background:var(--blush);padding:56px 48px;text-align:center}
+.newsletter-inner{max-width:520px;margin:0 auto}
+.newsletter-title{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--charcoal);font-weight:400;margin-bottom:10px}
+.newsletter-sub{font-size:13px;color:var(--mid);margin-bottom:28px;line-height:1.7}
+.newsletter-form{display:flex;max-width:420px;margin:0 auto;border:.5px solid rgba(44,36,32,.25);overflow:hidden}
+.newsletter-form input{flex:1;padding:13px 18px;font-size:13px;font-family:'Jost',sans-serif;border:none;outline:none;background:var(--white);color:var(--charcoal)}
+.newsletter-form input::placeholder{color:var(--light-mid)}
+.newsletter-form button{background:var(--deep-rose);border:none;color:#fff;padding:13px 24px;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:background .2s;white-space:nowrap}
+.newsletter-form button:hover{background:#7C3040}
+
+/* ── FOOTER ── */
+footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:56px 48px 24px}
+.footer-inner{max-width:1440px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand .logo{font-size:24px}
+.footer-brand p{font-size:12px;line-height:1.85;color:rgba(255,255,255,.42);margin-top:14px;max-width:260px}
+.f-newsletter{display:flex;margin-top:20px;border:.5px solid rgba(255,255,255,.2);overflow:hidden}
+.f-newsletter input{flex:1;background:rgba(255,255,255,.06);border:none;color:#fff;padding:11px 14px;font-size:11.5px;font-family:'Jost',sans-serif;outline:none}
+.f-newsletter input::placeholder{color:rgba(255,255,255,.25)}
+.f-newsletter button{background:var(--deep-rose);border:none;color:#fff;padding:11px 16px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;white-space:nowrap}
+.f-payments{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.f-pay{background:rgba(255,255,255,.09);border-radius:3px;padding:3px 9px;font-size:9.5px;color:rgba(255,255,255,.45);letter-spacing:.5px}
+.footer-col h4{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:18px;font-weight:500}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:9px}
+.footer-col a{font-size:12px;color:rgba(255,255,255,.42);text-decoration:none;transition:color .2s;letter-spacing:.2px}
+.footer-col a:hover{color:var(--rose)}
+.footer-bottom{border-top:.5px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.25);letter-spacing:.5px}
+.footer-socials{display:flex;gap:18px}
+.footer-socials a{font-size:11px;color:rgba(255,255,255,.35);text-decoration:none;letter-spacing:1.2px;text-transform:uppercase;transition:color .2s}
+.footer-socials a:hover{color:var(--rose)}
+
+/* ── SCROLL TO TOP ── */
+.scroll-top{position:fixed;bottom:32px;right:32px;width:42px;height:42px;background:var(--deep-rose);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;z-index:999;font-size:18px}
+.scroll-top.visible{opacity:1}
+.scroll-top:hover{background:#7C3040}
+
+/* ── UTILITIES ── */
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero-slide.active .hero-content{animation:fadeSlideUp .7s .15s both}
+</style>
+</head>
+<body>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce">
+  ✦ &nbsp;
+  <a href="#">See the Knight Unicorn New Launch Offer!</a>
+  &nbsp; · &nbsp;
+  <span>Free Shipping On Orders Over $100</span>
+  &nbsp; · &nbsp; Get 15% off your first order &nbsp; ✦
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-top">
+    <div style="display:flex;align-items:center;gap:4px">
+      <a href="#" style="font-size:10.5px;letter-spacing:1.4px;color:var(--mid);text-decoration:none;padding:6px 8px;transition:color .18s">SUPPORT</a>
+    </div>
+
+    <a class="logo" href="#"><span class="logo-rose">Seul</span> Boutique<span class="logo-gold">®</span></a>
+
+    <div class="nav-utils">
+      <!-- search -->
+      <div class="nav-util-icon" title="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+      </div>
+      <!-- account -->
+      <div class="nav-util-icon" title="Account">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <!-- cart -->
+      <div class="nav-util-icon" title="Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-menu">
+    <ul>
+      <li class="new-link"><a href="#" class="active">New ✦</a></li>
+      <li>
+        <a href="#">Collections</a>
+        <div class="dropdown">
+          <div class="dd-title">Featured</div>
+          <a href="#">Knight Unicorn</a>
+          <a href="#">Bunny Garden</a>
+          <a href="#">The Sweetie Bear</a>
+          <div class="dd-title">More</div>
+          <a href="#">Midsummer Fairytales</a>
+          <a href="#">Strawberry Rococo</a>
+          <a href="#">Little Angel</a>
+          <a href="#">Swan Ballet</a>
+          <a href="#">Unicorn</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">Gifting</a>
+        <div class="dropdown">
+          <div class="dd-title">Value Sets</div>
+          <a href="#">Limited Sets — 50% Off</a>
+          <a href="#">Build Your Sets — 35% Off</a>
+          <a href="#">All-In Gift Sets</a>
+          <div class="dd-title">By Occasion</div>
+          <a href="#">Birthday</a>
+          <a href="#">For Your Bestie</a>
+          <a href="#">Treat Yourself</a>
+          <div class="dd-title">Gift Ideas</div>
+          <a href="#">E-Gift Cards</a>
+          <a href="#">Gift Wrapping</a>
+          <a href="#">Best Sellers</a>
+        </div>
+      </li>
+      <li><a href="#">Best Sellers</a></li>
+      <li class="sale-link">
+        <a href="#">Sale ====</a>
+        <div class="dropdown">
+          <a href="#">Up To 50% Off</a>
+          <a href="#">Long-term Offer</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">Shop All</a>
+        <div class="dropdown">
+          <div class="dd-title">Face</div>
+          <a href="#">Makeup Palette</a>
+          <a href="#">Blush</a>
+          <a href="#">Primer + Cleansing Balm</a>
+          <a href="#">Foundation + Concealer</a>
+          <div class="dd-title">Eyes</div>
+          <a href="#">Eyeshadow Palette</a>
+          <a href="#">Eyebrow Enhancer</a>
+          <a href="#">Eyeliner</a>
+          <div class="dd-title">Lips</div>
+          <a href="#">Lip Cream</a>
+          <a href="#">Lipstick</a>
+          <a href="#">Lip Gloss</a>
+          <a href="#">Lip Lacquer</a>
+          <div class="dd-title">More</div>
+          <a href="#">Fragrance</a>
+          <a href="#">Beauty Charm</a>
+          <a href="#">Accessories &amp; Tools</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO SLIDER -->
+<section class="hero" id="hero">
+  <!-- Slide 1 -->
+  <div class="hero-slide active" id="slide-0">
+    <div class="hero-bg hero-bg-1"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">May 31 – Jun 9 · New Collection</div>
+      <h1 class="hero-title">Knight<br><em>Unicorn</em></h1>
+      <p class="hero-body">Unicorn soul, Knight's heart.<br>Be your own knight — rule your light.<br>Brave one, crown yourself.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-filled">Shop Now</a>
+        <a href="#" class="btn-outline">View Offers</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-ring">
+        <div class="badge-inner">
+          <div class="badge-label">Limited</div>
+          <div class="badge-num">50%</div>
+          <div class="badge-label">Off</div>
+          <div class="badge-sub">May 31 – Jun 9</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="hero-slide" id="slide-1">
+    <div class="hero-bg hero-bg-2"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Exclusive Gift Sets · Limited Edition</div>
+      <h1 class="hero-title">Make Every<br>Gift a<br><em>Fairytale</em></h1>
+      <p class="hero-body">Turn your wishlist into wonder — shop dreamy deals up to 50% off. Beautifully packaged, ready to gift.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-filled">Make a Wish</a>
+        <a href="#" class="btn-outline">View All Sets</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-ring">
+        <div class="badge-inner">
+          <div class="badge-label">Gift Sets</div>
+          <div class="badge-num">14+</div>
+          <div class="badge-label">Collections</div>
+          <div class="badge-sub">From $30</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="hero-slide" id="slide-2">
+    <div class="hero-bg hero-bg-3"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Loyalty Rewards · Join for Free</div>
+      <h1 class="hero-title">Live Your<br><em>Fairytales</em></h1>
+      <p class="hero-body">Indulge in the romantic allure of Seul Boutique — awakening your inner child through dream-inspired makeup and artistic crafting.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-filled">Join Rewards</a>
+        <a href="#" class="btn-outline">Shop All</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-ring">
+        <div class="badge-inner">
+          <div class="badge-label">Welcome</div>
+          <div class="badge-num">100</div>
+          <div class="badge-label">Points</div>
+          <div class="badge-sub">Free to join</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dots -->
+  <div class="hero-dots">
+    <button class="dot active" onclick="goSlide(0,event)"></button>
+    <button class="dot" onclick="goSlide(1,event)"></button>
+    <button class="dot" onclick="goSlide(2,event)"></button>
+  </div>
+</section>
+
+<!-- PROMO STRIP -->
+<div class="promo-strip">
+  <div class="promo-strip-inner">
+    <span class="promo-tag">Limited Time Offer</span>
+    <div class="promo-date">✦ May 31 – Jun 9, 2025 ✦</div>
+    <div class="promo-title">Unlock Little Treasures Along Your Journey</div>
+    <div class="promo-note">All gifts are cumulative · Higher tiers include all previous gifts</div>
+    <div class="promo-tiers">
+      <div class="promo-tier">
+        <div class="tier-qty">Buy 1 item</div>
+        <div class="tier-reward">Hair Clip</div>
+        <div class="tier-pct">+ 5% Off</div>
+        <a href="#" class="tier-link">Shop Now →</a>
+      </div>
+      <div class="promo-tier">
+        <div class="tier-qty">Buy 3 items</div>
+        <div class="tier-reward">Blush Brush</div>
+        <div class="tier-pct">+ 12% Off</div>
+        <a href="#" class="tier-link">Shop Now →</a>
+      </div>
+      <div class="promo-tier">
+        <div class="tier-qty">Buy 5 items</div>
+        <div class="tier-reward">Hand Mirror</div>
+        <div class="tier-pct">+ 15% Off</div>
+        <a href="#" class="tier-link">Shop Now →</a>
+      </div>
+      <div class="promo-tier">
+        <div class="tier-qty">Buy 7 items</div>
+        <div class="tier-reward">Gift Box + Palette Charm</div>
+        <div class="tier-pct">+ 15% Off</div>
+        <a href="#" class="tier-link">Shop Now →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KNIGHT UNICORN COLLECTION -->
+<div style="background:var(--white)">
+  <div class="sec">
+    <div class="sec-header">
+      <div class="eyebrow">Discover What's New</div>
+      <div class="deco-rule"><span>✦</span></div>
+      <h2 class="sec-title">Knight <em>Unicorn</em> Collection</h2>
+      <p class="sec-sub">Unicorn soul, Knight's heart — the latest from Seul Boutique</p>
+    </div>
+
+    <div class="prod-grid">
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-1">Makeup Palette</div>
+          <span class="prod-badge badge-new">New</span>
+          <button class="prod-quick">Add to Cart</button>
+        </div>
+        <div class="prod-name">Knight Unicorn 6-Color Satin Makeup Palette</div>
+        <div class="prod-prices"><span class="price-now">$35.00</span></div>
+        <div class="prod-swatches">
+          <div class="swatch" style="background:#F0C0CC" title="01 Aurora Reverie"></div>
+          <div class="swatch" style="background:#C8B8E0" title="02 Moon Sprite"></div>
+          <div class="swatch" style="background:#B8B0D4" title="S03 Stellar Unicorn"></div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-5">Satin Blush</div>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Knight Unicorn Satin Blush</div>
+        <div class="prod-prices"><span class="price-now">$26.00</span></div>
+        <div class="prod-swatches">
+          <div class="swatch" style="background:#F0A4B0" title="01 Carousel Waltz"></div>
+          <div class="swatch" style="background:#C898B4" title="02 Maiden Knight"></div>
+          <div class="swatch" style="background:#D4B8DC" title="03 Wisteria Whisper"></div>
+          <div class="swatch" style="background:#A8B888" title="04 Laurel Crown"></div>
+          <div class="swatch" style="background:#E0C4A8" title="05 Classic Reverie"></div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-11">Glazed Lipstick</div>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Knight Unicorn Glazed Lipstick</div>
+        <div class="prod-prices"><span class="price-now">$20.00</span></div>
+        <div class="prod-swatches">
+          <div class="swatch" style="background:#F0C0A0" title="U01 Stellar Wish"></div>
+          <div class="swatch" style="background:#D4A0C0" title="U02 Coronation"></div>
+          <div class="swatch" style="background:#F8F0E0" title="U03 Ivory Knight"></div>
+          <div class="swatch" style="background:#E8B8C4" title="U04 Dreamland"></div>
+          <div class="swatch" style="background:#C8A8D8" title="U05 Spring Violet"></div>
+          <div class="swatch" style="background:#F0A8B8" title="U06 Strawberry Frost"></div>
+          <span class="swatch-more">+3</span>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-4">Setting Powder</div>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Knight Unicorn Cloud Loose Setting Powder</div>
+        <div class="prod-prices"><span class="price-now">$35.00</span></div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-2">Perfume</div>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Knight Unicorn Perfume</div>
+        <div class="prod-prices"><span class="price-now">$50.00</span></div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-6">Hand Mirror</div>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Knight Unicorn Hand Mirror</div>
+        <div class="prod-prices"><span class="price-now">$25.00</span></div>
+        <div class="prod-swatches">
+          <div class="swatch" style="background:#F4B0C0" title="Starlight Pink"></div>
+          <div class="swatch" style="background:#F8F4EC" title="Cloud White"></div>
+          <div class="swatch" style="background:#D0B8E8" title="Moonlight Lilac"></div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-7">Treasure Chest</div>
+          <span class="prod-badge badge-value">Value $189</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Unicorn Treasure Chest Set</div>
+        <div class="prod-prices">
+          <span class="price-now">$105.00</span>
+          <span class="price-was">$189.00</span>
+          <span class="price-save">Save $84</span>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-8">Lip Liner</div>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Knight Unicorn Lip Liner</div>
+        <div class="prod-prices"><span class="price-now">$15.00</span></div>
+        <div class="prod-swatches">
+          <div class="swatch" style="background:#F0C8A0" title="01 Apricot Nude"></div>
+          <div class="swatch" style="background:#E8A0A8" title="02 Soft Strawberry"></div>
+          <div class="swatch" style="background:#D4B890" title="03 Latte Beige"></div>
+          <div class="swatch" style="background:#C0909C" title="S04 Rosy Mauve"></div>
+          <div class="swatch" style="background:#A08870" title="S05 Taupe Brown"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-cta-wrap"><a href="#" class="view-all-link">View Full Collection →</a></div>
+  </div>
+</div>
+
+<!-- GIFT SETS SPLIT -->
+<div class="split-sec">
+  <div class="split-inner">
+    <div class="split-visual">
+      <div class="split-visual-bg vis-1" style="display:flex;align-items:center;justify-content:center">
+        <div style="text-align:center;color:rgba(255,255,255,.35);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px">Gift Collection</div>
+      </div>
+    </div>
+    <div class="split-content">
+      <div class="split-content-inner">
+        <div class="eyebrow" style="text-align:left">Ready to Gift</div>
+        <h2 class="sec-title" style="text-align:left;font-size:44px;margin-bottom:18px">Make Every<br>Gift a <em>Fairytale</em></h2>
+        <p>Gift sets are here for you and everyone on your list. Turn your wishlist into wonder with curated dream-inspired sets — beautifully packaged and ready to give.</p>
+        <ul class="tiers-list">
+          <li>
+            <div class="tier-ico">🎀</div>
+            <div class="tier-text"><strong>Unicorn Treasure Chest Set</strong><span>Value $189 · Now $105.00 — Save 44%</span></div>
+          </li>
+          <li>
+            <div class="tier-ico">🌸</div>
+            <div class="tier-text"><strong>Sweet Routine Set</strong><span>Value $169 · Now $109.00 — Save 35%</span></div>
+          </li>
+          <li>
+            <div class="tier-ico">✨</div>
+            <div class="tier-text"><strong>Mermaid Glow Set</strong><span>Value $172 · Now $109.00 — Save 37%</span></div>
+          </li>
+          <li>
+            <div class="tier-ico">💜</div>
+            <div class="tier-text"><strong>Patisserie Charm Set</strong><span>Value $194 · Now $125.00 — Save 36%</span></div>
+          </li>
+        </ul>
+        <a href="#" class="btn-filled" style="font-size:10px;letter-spacing:2px">View All Gift Sets</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BESTSELLERS -->
+<div class="bs-wrap">
+  <div class="bs-inner">
+    <div class="sec-header">
+      <div class="eyebrow">Fan Favourites</div>
+      <div class="deco-rule"><span>✦</span></div>
+      <h2 class="sec-title">Shop Our <em>Bestsellers</em></h2>
+    </div>
+
+    <div class="bs-tabs">
+      <button class="bs-tab active" onclick="switchTab(this,'bs-all')">All</button>
+      <button class="bs-tab" onclick="switchTab(this,'bs-face')">Face</button>
+      <button class="bs-tab" onclick="switchTab(this,'bs-lips')">Lips</button>
+      <button class="bs-tab" onclick="switchTab(this,'bs-eyes')">Eyes</button>
+      <button class="bs-tab" onclick="switchTab(this,'bs-frag')">Fragrance</button>
+    </div>
+
+    <div class="bs-panel active" id="bs-all">
+      <div class="prod-grid">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-3">Blush</div>
+            <span class="prod-badge badge-pct">Bestseller</span>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Little Angel Cream Blush</div>
+          <div class="prod-prices"><span class="price-now">$26.00</span></div>
+          <div class="prod-swatches">
+            <div class="swatch" style="background:#F08090"></div>
+            <div class="swatch" style="background:#E8C0D0"></div>
+            <div class="swatch" style="background:#D090A0"></div>
+            <div class="swatch" style="background:#9868788"></div>
+            <div class="swatch" style="background:#C8A8B8"></div>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-9">Makeup Palette</div>
+            <span class="prod-badge badge-pct">Bestseller</span>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Swan Ballet Six-Color Makeup Palette</div>
+          <div class="prod-prices">
+            <span class="price-now">From $31.50</span>
+            <span class="price-was">$35.00</span>
+          </div>
+          <div class="prod-swatches">
+            <div class="swatch" style="background:#F0F0F0"></div>
+            <div class="swatch" style="background:#1A1A1A"></div>
+            <div class="swatch" style="background:#F0A0B8"></div>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-10">Lipstick</div>
+            <span class="prod-badge badge-pct">Bestseller</span>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Little Angel Matte Lipstick</div>
+          <div class="prod-prices">
+            <span class="price-now">$14.00</span>
+            <span class="price-was">$20.00</span>
+            <span class="price-save">30% OFF</span>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-12">Perfume</div>
+            <span class="prod-badge badge-sale">30% OFF</span>
+            <button class="prod-quick">Add to Cart</button>
+          </div>
+          <div class="prod-name">Unicorn Perfume</div>
+          <div class="prod-prices">
+            <span class="price-now">$35.00</span>
+            <span class="price-was">$50.00</span>
+            <span class="price-save">Save $15</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-panel" id="bs-face">
+      <div class="prod-grid">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-3">Cream Blush</div>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Little Angel Cream Blush</div>
+          <div class="prod-prices"><span class="price-now">$26.00</span></div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-1">Makeup Palette</div>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Knight Unicorn 6-Color Satin Makeup Palette</div>
+          <div class="prod-prices"><span class="price-now">$35.00</span></div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-7">Shell Palette</div>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Shell's Jewel 6-Color Makeup Palette</div>
+          <div class="prod-prices">
+            <span class="price-now">From $28.00</span>
+            <span class="price-was">$35.00</span>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-4">Setting Powder</div>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Knight Unicorn Cloud Loose Setting Powder</div>
+          <div class="prod-prices"><span class="price-now">$35.00</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-panel" id="bs-lips">
+      <div class="prod-grid">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-11">Matte Lipstick</div>
+            <span class="prod-badge badge-sale">30% OFF</span>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Little Angel Matte Lipstick</div>
+          <div class="prod-prices">
+            <span class="price-now">$14.00</span>
+            <span class="price-was">$20.00</span>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-5">Glazed Lipstick</div>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Knight Unicorn Glazed Lipstick</div>
+          <div class="prod-prices"><span class="price-now">$20.00</span></div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-2">Swan Lipstick</div>
+            <span class="prod-badge badge-sale">20% OFF</span>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Swan Ballet Shine Lipstick</div>
+          <div class="prod-prices">
+            <span class="price-now">$16.00</span>
+            <span class="price-was">$20.00</span>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-8">Lip Liner</div>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Knight Unicorn Lip Liner</div>
+          <div class="prod-prices"><span class="price-now">$15.00</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-panel" id="bs-eyes">
+      <div class="prod-grid three">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-6">Eyeshadow Charm</div>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Knight Unicorn Eyeshadow Palette &amp; Charm</div>
+          <div class="prod-prices"><span class="price-now">$15.00</span></div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-9">Swan Palette</div>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Swan Ballet Six-Color Makeup Palette</div>
+          <div class="prod-prices">
+            <span class="price-now">From $31.50</span>
+            <span class="price-was">$35.00</span>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-4">Shell Palette</div>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Shell's Jewel 6-Color Makeup Palette</div>
+          <div class="prod-prices">
+            <span class="price-now">From $28.00</span>
+            <span class="price-was">$35.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bs-panel" id="bs-frag">
+      <div class="prod-grid three">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-12">Knight Perfume</div>
+            <span class="prod-badge badge-new">New</span>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Knight Unicorn Perfume</div>
+          <div class="prod-prices"><span class="price-now">$50.00</span></div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-2">Unicorn Perfume</div>
+            <span class="prod-badge badge-sale">30% OFF</span>
+            <button class="prod-quick">Add to Cart</button>
+          </div>
+          <div class="prod-name">Unicorn Perfume</div>
+          <div class="prod-prices">
+            <span class="price-now">$35.00</span>
+            <span class="price-was">$50.00</span>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-placeholder ph-7">Mystery Scent</div>
+            <button class="prod-quick">Choose Options</button>
+          </div>
+          <div class="prod-name">Mystery Scent Bag</div>
+          <div class="prod-prices">
+            <span class="price-now">From $35.00</span>
+            <span class="price-was">$65.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-cta-wrap"><a href="#" class="view-all-link">View All Bestsellers →</a></div>
+  </div>
+</div>
+
+<!-- READY TO GIFT SECTION -->
+<div style="background:var(--cream)">
+  <div class="sec">
+    <div class="sec-header">
+      <div class="eyebrow">Gift Sets</div>
+      <div class="deco-rule"><span>✦</span></div>
+      <h2 class="sec-title">Ready-To-<em>Gift</em></h2>
+      <p class="sec-sub">Gift sets are here for you &amp; everyone on your list</p>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-7">Treasure Chest</div>
+          <span class="prod-badge badge-value">Value $189 · Launch Price</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Unicorn Treasure Chest Set</div>
+        <div class="prod-prices">
+          <span class="price-now">$105.00</span>
+          <span class="price-was">$189.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-3">Folding Grace</div>
+          <span class="prod-badge badge-value">Value $142 · Launch Price</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Unicorn Folding Grace Set</div>
+        <div class="prod-prices">
+          <span class="price-now">$79.00</span>
+          <span class="price-was">$142.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-11">Sweet Routine</div>
+          <span class="prod-badge badge-value">Value $169</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Sweet Routine Set</div>
+        <div class="prod-prices">
+          <span class="price-now">$109.00</span>
+          <span class="price-was">$169.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-5">Patisserie</div>
+          <span class="prod-badge badge-value">Value $194</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Patisserie Charm Set</div>
+        <div class="prod-prices">
+          <span class="price-now">$125.00</span>
+          <span class="price-was">$194.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-6">Berry Garden</div>
+          <span class="prod-badge badge-value">Value $101</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Berry Enchanted Garden Set</div>
+        <div class="prod-prices">
+          <span class="price-now">$55.00</span>
+          <span class="price-was">$101.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-8">Mermaid Glow</div>
+          <span class="prod-badge badge-value">Value $172</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Mermaid Glow Set</div>
+        <div class="prod-prices">
+          <span class="price-now">$109.00</span>
+          <span class="price-was">$172.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-9">Swan Grace</div>
+          <span class="prod-badge badge-value">Value $123</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Swan Grace Set</div>
+        <div class="prod-prices">
+          <span class="price-now">$69.00</span>
+          <span class="price-was">$123.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-10">Pink Pop</div>
+          <span class="prod-badge badge-value">Value $145</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Pink Pop Set</div>
+        <div class="prod-prices">
+          <span class="price-now">$99.00</span>
+          <span class="price-was">$145.00</span>
+        </div>
+      </div>
+    </div>
+    <div class="sec-cta-wrap"><a href="#" class="view-all-link">View Full Collection →</a></div>
+  </div>
+</div>
+
+<!-- REWARDS SECTION -->
+<div class="rewards">
+  <div class="rewards-inner">
+    <div class="rewards-eyebrow">✦ Loyalty Program ✦</div>
+    <h2 class="rewards-title">Get Rewarded<br>While You <em>Shop</em></h2>
+    <p class="rewards-sub">Join with 100 points · Earn on every purchase<br>Unlock exclusive member perks and early access</p>
+    <a href="#" class="btn-ghost">Join Now →</a>
+    <div class="rewards-stats">
+      <div class="rs-item">
+        <div class="rs-num">100</div>
+        <div class="rs-label">Welcome Points</div>
+      </div>
+      <div class="rs-item">
+        <div class="rs-num">5×</div>
+        <div class="rs-label">Points per $1</div>
+      </div>
+      <div class="rs-item">
+        <div class="rs-num">∞</div>
+        <div class="rs-label">Exclusive Rewards</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIMITED SALE -->
+<div style="background:var(--white)">
+  <div class="sec">
+    <div class="sec-header">
+      <div class="eyebrow">Don't Miss Out</div>
+      <div class="deco-rule"><span>✦</span></div>
+      <h2 class="sec-title"><em>Limited</em> Sale</h2>
+      <p class="sec-sub">Grab your favorites before they're gone!</p>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-5">Mystery Bags</div>
+          <span class="prod-badge badge-sale">55% OFF</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Mystery Lucky Bags</div>
+        <div class="prod-prices">
+          <span class="price-now">From $30.00</span>
+          <span class="price-was">$61.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-3">Cream Blush</div>
+          <span class="prod-badge badge-sale">30% OFF</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Little Angel Cream Blush</div>
+        <div class="prod-prices">
+          <span class="price-now">$18.20</span>
+          <span class="price-was">$26.00</span>
+          <span class="price-save">Save $7.80</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-11">Matte Lipstick</div>
+          <span class="prod-badge badge-sale">30% OFF</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Little Angel Matte Lipstick</div>
+        <div class="prod-prices">
+          <span class="price-now">$14.00</span>
+          <span class="price-was">$20.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-12">Unicorn Perfume</div>
+          <span class="prod-badge badge-sale">30% OFF Best Gift</span>
+          <button class="prod-quick">Add to Cart</button>
+        </div>
+        <div class="prod-name">Unicorn Perfume</div>
+        <div class="prod-prices">
+          <span class="price-now">$35.00</span>
+          <span class="price-was">$50.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-9">Swan Palette</div>
+          <span class="prod-badge badge-sale">UP TO 10% OFF</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Swan Ballet Six-Color Makeup Palette</div>
+        <div class="prod-prices">
+          <span class="price-now">From $31.50</span>
+          <span class="price-was">$35.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-2">Swan Lipstick</div>
+          <span class="prod-badge badge-sale">20% OFF</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Swan Ballet Shine Lipstick</div>
+        <div class="prod-prices">
+          <span class="price-now">$16.00</span>
+          <span class="price-was">$20.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-7">Shell Palette</div>
+          <span class="prod-badge badge-sale">UP TO 20% OFF</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Shell's Jewel 6-Color Makeup Palette</div>
+        <div class="prod-prices">
+          <span class="price-now">From $28.00</span>
+          <span class="price-was">$35.00</span>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-placeholder ph-4">Single Pick</div>
+          <span class="prod-badge badge-new">New</span>
+          <button class="prod-quick">Choose Options</button>
+        </div>
+        <div class="prod-name">Single Mystery Pick</div>
+        <div class="prod-prices">
+          <span class="price-now">From $14.00</span>
+          <span class="price-was">$25.00</span>
+        </div>
+      </div>
+    </div>
+    <div class="sec-cta-wrap"><a href="#" class="view-all-link">View All Sale Items →</a></div>
+  </div>
+</div>
+
+<!-- COLLECTIONS EXPLORE -->
+<div style="background:var(--cream);padding:64px 0 0">
+  <div style="max-width:1440px;margin:0 auto;padding:0 48px 0">
+    <div class="sec-header">
+      <div class="eyebrow">Explore Our World</div>
+      <div class="deco-rule"><span>✦</span></div>
+      <h2 class="sec-title">Previous <em>Collections</em></h2>
+    </div>
+  </div>
+  <div class="coll-grid coll-grid-4" style="max-width:1440px;margin:0 auto;padding:0 48px 0">
+    <div class="coll-tile">
+      <div class="coll-tile-bg cb-sweetie"></div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <div class="coll-name">The Sweetie Bear</div>
+        <div class="coll-shop">Shop Collection →</div>
+      </div>
+    </div>
+    <div class="coll-tile">
+      <div class="coll-tile-bg cb-shell"></div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <div class="coll-name">Shell's Jewel</div>
+        <div class="coll-shop">Shop Collection →</div>
+      </div>
+    </div>
+    <div class="coll-tile">
+      <div class="coll-tile-bg cb-straw"></div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <div class="coll-name">Strawberry Cupid</div>
+        <div class="coll-shop">Shop Collection →</div>
+      </div>
+    </div>
+    <div class="coll-tile">
+      <div class="coll-tile-bg cb-butter"></div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <div class="coll-name">Butterfly Cloud Collar</div>
+        <div class="coll-shop">Shop Collection →</div>
+      </div>
+    </div>
+  </div>
+  <div class="coll-grid coll-grid-4" style="max-width:1440px;margin:0 auto;padding:2px 48px 64px">
+    <div class="coll-tile">
+      <div class="coll-tile-bg cb-mid"></div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <div class="coll-name">Midsummer Fairytales</div>
+        <div class="coll-shop">Shop Collection →</div>
+      </div>
+    </div>
+    <div class="coll-tile">
+      <div class="coll-tile-bg cb-rococo"></div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <div class="coll-name">Strawberry Rococo</div>
+        <div class="coll-shop">Shop Collection →</div>
+      </div>
+    </div>
+    <div class="coll-tile">
+      <div class="coll-tile-bg cb-angel"></div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <div class="coll-name">Little Angel</div>
+        <div class="coll-shop">Shop Collection →</div>
+      </div>
+    </div>
+    <div class="coll-tile">
+      <div class="coll-tile-bg cb-fair"></div>
+      <div class="coll-overlay"></div>
+      <div class="coll-info">
+        <div class="coll-name">Swan Ballet</div>
+        <div class="coll-shop">Shop Collection →</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EVENTS -->
+<div class="events">
+  <div class="events-inner">
+    <div class="events-img">
+      <div class="events-img-bg" style="display:flex;align-items:center;justify-content:center">
+        <div style="text-align:center;color:rgba(255,255,255,.25);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px">Events &amp; Community</div>
+      </div>
+    </div>
+    <div class="events-text">
+      <div class="events-eyebrow">✦ Seul Boutique Events ✦</div>
+      <h2 class="events-title">Connections and<br>Exclusive Events <em>Await</em></h2>
+      <p class="events-body">Let's celebrate beauty together! Join our community of dreamers and creators — exclusive events, early access, and unforgettable moments.</p>
+      <a href="#" class="btn-ghost">Explore Our Story →</a>
+    </div>
+  </div>
+</div>
+
+<!-- PRESS -->
+<div class="press">
+  <div class="press-inner">
+    <div class="eyebrow">As Seen In</div>
+    <div class="press-logos">
+      <a href="#" class="press-logo">Vogue Business</a>
+      <span class="press-sep">✦</span>
+      <a href="#" class="press-logo">ELLE</a>
+      <span class="press-sep">✦</span>
+      <a href="#" class="press-logo">Daily Mail</a>
+      <span class="press-sep">✦</span>
+      <a href="#" class="press-logo">Beauty Independent</a>
+      <span class="press-sep">✦</span>
+      <a href="#" class="press-logo">US Magazine</a>
+      <span class="press-sep">✦</span>
+      <a href="#" class="press-logo">Teen Vogue</a>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="newsletter-inner">
+    <div class="eyebrow">Stay in the loop</div>
+    <h2 class="newsletter-title">Sign up for updates</h2>
+    <p class="newsletter-sub">Be the first to know about new collections<br>and exclusive offers!</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter email here">
+      <button type="button">Subscribe</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#" style="color:#fff"><span class="logo-rose">Seul</span> Boutique<span class="logo-gold">®</span></a>
+        <p>Indulge in the romantic allure of Seul Boutique, awakening your inner child through dream-inspired makeup and artistic crafting. Experience dreams on your vanity.</p>
+        <div class="f-newsletter">
+          <input type="email" placeholder="Enter your email">
+          <button type="button">Subscribe</button>
+        </div>
+        <div class="f-payments">
+          <span class="f-pay">VISA</span>
+          <span class="f-pay">Mastercard</span>
+          <span class="f-pay">AMEX</span>
+          <span class="f-pay">PayPal</span>
+          <span class="f-pay">Apple Pay</span>
+          <span class="f-pay">Google Pay</span>
+          <span class="f-pay">Shop Pay</span>
+          <span class="f-pay">Amazon</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>About Seul Boutique</h4>
+        <ul>
+          <li><a href="#">Loyalty Program</a></li>
+          <li><a href="#">Brand Story</a></li>
+          <li><a href="#">Affiliate Program</a></li>
+          <li><a href="#">Become a Retailer</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Refund &amp; Return Policy</a></li>
+          <li><a href="#">Promotion Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms and Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">Student Discount</a></li>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Submit a Fake</a></li>
+        </ul>
+        <h4 style="margin-top:24px">Follow Us</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">Pinterest</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">Twitter / X</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025, Seul Boutique®. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Pinterest</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── HERO SLIDER ── */
+let cur = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots   = document.querySelectorAll('.dot');
+let timer;
+
+function showSlide(n) {
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = (n + slides.length) % slides.length;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+}
+function nextSlide() { showSlide(cur + 1); }
+function goSlide(n, e) { e.stopPropagation(); clearInterval(timer); showSlide(n); timer = setInterval(nextSlide, 5500); }
+
+document.getElementById('hero').addEventListener('click', function() {
+  clearInterval(timer);
+  nextSlide();
+  timer = setInterval(nextSlide, 5500);
+});
+
+timer = setInterval(nextSlide, 5500);
+
+/* ── BESTSELLER TABS ── */
+function switchTab(btn, panelId) {
+  document.querySelectorAll('.bs-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.bs-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+/* ── SCROLL TO TOP ── */
+const scrollBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', function() {
+  scrollBtn.classList.toggle('visible', window.scrollY > 400);
+});
+</script>
+</body>
+</html>
